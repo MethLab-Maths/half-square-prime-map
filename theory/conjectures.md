@@ -1,15 +1,44 @@
-# Conjectures
+# Conjectures and Open Problems
 
-## Cycles
+This file records mathematical statements that are proposed for investigation but have not been proven.
 
-- Conjecture 1: Fixed points and cycles of T are to be determined computationally.
+No statement in this file should be treated as a theorem.
 
-## Orbit length
+## Conjecture Register
 
-- Conjecture 2: Transient orbit lengths are bounded by a slowly growing function of the starting prime.
+There are currently no formally accepted conjectures.
 
-## Distribution
+## Open Problems
 
-- Conjecture 3: The image primes T(p) are equidistributed in residue classes modulo small primes.
+### OP-001: Eventual Periodicity
 
-None of these are proved; see proofs.md for any partial results.
+Does every odd prime eventually enter a cycle under repeated application of \(T\)?
+
+### OP-002: Cycle Lengths
+
+Which positive integers can occur as cycle lengths?
+
+### OP-003: Unbounded Cycle Lengths
+
+Can cycles of arbitrarily large length exist?
+
+### OP-004: Transient Lengths
+
+Can the transient length of an orbit be arbitrarily large?
+
+### OP-005: Prime Distribution
+
+How are starting primes distributed among the different eventual cycles?
+
+## Conjecture Submission Requirements
+
+Every proposed conjecture should include:
+
+1. A precise mathematical statement.
+2. The observations motivating it.
+3. The computational range examined if applicable.
+4. Known counterexamples or limitations.
+5. A proposed proof strategy if one exists.
+6. A status: proposed under investigation disproved or proven.
+
+A computational observation alone does not establish a conjecture.
