@@ -17,31 +17,31 @@ computer results are observations, not proofs.
 
 ### Definition
 
-for every odd prime \(p\), define
+for every odd prime $p$, define
 
-\[
-t(p)=\operatorname{lpf}\left(\frac{p^2+1}{2}\right),
-\]
+$$
+t(p)=\mathrm{lpf}\left(\frac{p^2+1}{2}\right),
+$$
 
-where \(\operatorname{lpf}(n)\) is the least prime factor of \(n\).
+where $\mathrm{lpf}(n)$ is the least prime factor of $n$.
 
 ### Proven Results
 
 **1. congruence restriction**
 
-if \(q=t(p)\), then
+if $q=t(p)$, then
 
-\[
+$$
 p^2+1\equiv 0\pmod q.
-\]
+$$
 
-so \(p\) has multiplicative order exactly four modulo \(q\), which gives
+so $p$ has multiplicative order exactly four modulo $q$, which gives
 
-\[
+$$
 q\equiv 1\pmod 4.
-\]
+$$
 
-every prime in the image of the map is therefore congruent to \(1\) modulo \(4\).
+every prime in the image of the map is therefore congruent to $1$ modulo $4$.
 
 **2. no fixed points**
 
@@ -63,7 +63,7 @@ the basic maths and code are in place. no claim of originality is made for the d
 ### Setup
 
 * upper bound: 1,000
-* starting values: all 167 odd primes \(p\leq 1000\)
+* starting values: all 167 odd primes $p\leq 1000$
 * maximum iterations per orbit: 1,000
 * implementation: python reference version
 
@@ -71,9 +71,9 @@ the basic maths and code are in place. no claim of originality is made for the d
 
 all 167 orbits resolved, none unresolved. every one reached the cycle
 
-\[
+$$
 5\rightarrow13\rightarrow5.
-\]
+$$
 
 transient lengths ranged from 0 to 5.
 
@@ -100,7 +100,7 @@ python -m experiments.orbit_search --limit 1000
 ### Setup
 
 * upper bound: 10,000
-* starting values: all 1,228 odd primes \(p\leq 10000\)
+* starting values: all 1,228 odd primes $p\leq 10000$
 * maximum iterations per orbit: 1,000
 * factorisation: custom miller rabin and pollard rho
 * cycles stored in one standard form, so rotations are not counted twice
@@ -109,9 +109,9 @@ python -m experiments.orbit_search --limit 1000
 
 all 1,228 orbits resolved, none unresolved. every one reached the cycle
 
-\[
+$$
 5\rightarrow13\rightarrow5.
-\]
+$$
 
 the maximum transient length rose from 5 to 7.
 
@@ -131,7 +131,7 @@ reported runtime was 3.295 seconds, with shell wall time of about 3.391 seconds.
 
 ### Limits
 
-the code used deterministic miller rabin bases below \(2^{64}\) and probable prime testing above that. results involving larger numbers were not independently certified.
+the code used deterministic miller rabin bases below $2^{64}$ and probable prime testing above that. results involving larger numbers were not independently certified.
 
 ### Reproduce
 
@@ -161,15 +161,15 @@ the custom factorisation was replaced with `factorint` from sympy, to make it fa
 
 * keeps trial division as a reference method.
 * still returns the least prime factor and caches results.
-* counts inputs, records the largest one and tracks those at or above \(2^{64}\).
+* counts inputs, records the largest one and tracks those at or above $2^{64}$.
 * checks that the factors multiply back to the input.
-* checks each factor with `isprime` from sympy, and tracks checks on factors at or above \(2^{64}\).
+* checks each factor with `isprime` from sympy, and tracks checks on factors at or above $2^{64}$.
 
-for an input \(n\), the code verifies that
+for an input $n$, the code verifies that
 
-\[
+$$
 n=\prod_{i=1}^{k}q_i^{e_i}
-\]
+$$
 
 and raises an arithmetic error if this fails.
 
@@ -177,9 +177,9 @@ and raises an arithmetic error if this fails.
 
 | input | factorisation | runtime |
 |:---:|:---:|:---:|
-| \(1000003\times1000033\) | \(1000003\times1000033\) | 0.000194 s |
-| \(1000000007\times1000000009\) | \(1000000007\times1000000009\) | 0.000187 s |
-| \(1000000007^2\) | \(1000000007^2\) | 0.000066 s |
+| $1000003\times1000033$ | $1000003\times1000033$ | 0.000194 s |
+| $1000000007\times1000000009$ | $1000000007\times1000000009$ | 0.000187 s |
+| $1000000007^2$ | $1000000007^2$ | 0.000066 s |
 
 these cover only the chosen inputs and say nothing about arbitrary integers.
 
@@ -193,7 +193,7 @@ all 11 existing tests passed.
 
 ## 21 December 2026: Experiment 001 Repeated
 
-experiment 001 was run again with sympy and the new checks. the cycle and transient table matched the first run exactly: 167 of 167 orbits reached \(5\leftrightarrow13\), with maximum transient length 5. runtime was 0.347 seconds.
+experiment 001 was run again with sympy and the new checks. the cycle and transient table matched the first run exactly: 167 of 167 orbits reached $5\leftrightarrow13$, with maximum transient length 5. runtime was 0.347 seconds.
 
 ### Factorisation Audit
 
@@ -201,9 +201,9 @@ experiment 001 was run again with sympy and the new checks. the cycle and transi
 |:---:|:---:|
 | factorisation inputs | 371 |
 | largest input | 1478377763350768865497751804719275901 |
-| inputs at or above \(2^{64}\) | 4 |
+| inputs at or above $2^{64}$ | 4 |
 | verified factorisations | 371 |
-| primality checks on factors at or above \(2^{64}\) | 1 |
+| primality checks on factors at or above $2^{64}$ | 1 |
 
 all factorisations passed both checks.
 
@@ -215,7 +215,7 @@ python -m experiments.orbit_search --limit 1000
 
 ## 21 December 2026: Experiment 002 Repeated
 
-the cycle and transient table matched the first run exactly: 1,228 of 1,228 orbits reached \(5\leftrightarrow13\), with maximum transient length 7. runtime fell from 3.295 to 1.979 seconds, though this was not a controlled benchmark.
+the cycle and transient table matched the first run exactly: 1,228 of 1,228 orbits reached $5\leftrightarrow13$, with maximum transient length 7. runtime fell from 3.295 to 1.979 seconds, though this was not a controlled benchmark.
 
 ### Factorisation Audit
 
@@ -223,9 +223,9 @@ the cycle and transient table matched the first run exactly: 1,228 of 1,228 orbi
 |:---:|:---:|
 | factorisation inputs | 2,703 |
 | largest input | 1320706689599485332114252551255126659803831018003001 |
-| inputs at or above \(2^{64}\) | 34 |
+| inputs at or above $2^{64}$ | 34 |
 | verified factorisations | 2,703 |
-| primality checks on factors at or above \(2^{64}\) | 10 |
+| primality checks on factors at or above $2^{64}$ | 10 |
 
 all factorisations passed both checks.
 
@@ -239,12 +239,12 @@ python -m experiments.orbit_search --limit 10000
 
 ### Proven
 
-1. every prime in the image of the map is congruent to \(1\pmod4\).
+1. every prime in the image of the map is congruent to $1\pmod4$.
 2. the map has no fixed points.
 
 ### Observed
 
-1. every odd prime up to 10,000 reached the cycle \(5\leftrightarrow13\).
+1. every odd prime up to 10,000 reached the cycle $5\leftrightarrow13$.
 2. the longest transient seen was 7.
 3. both experiments gave the same results after the factorisation change.
 
@@ -253,7 +253,7 @@ python -m experiments.orbit_search --limit 10000
 * there is no proof that every odd prime reaches this cycle.
 * the search up to 100,000 is incomplete.
 * multiplying factors back together does not prove they are prime.
-* the sympy primality test is deterministic below \(2^{64}\) and probable prime above it.
+* the sympy primality test is deterministic below $2^{64}$ and probable prime above it.
 * large factors still need formal certification for fully certified results.
 * the literature review is incomplete, so originality is not established.
 
@@ -261,7 +261,7 @@ python -m experiments.orbit_search --limit 10000
 
 ### Maths
 
-* check whether \(5\leftrightarrow13\) is the only cycle.
+* check whether $5\leftrightarrow13$ is the only cycle.
 * check whether every odd prime eventually enters it.
 * search for other cycles and exceptional starting values.
 * study bounds on transient length.
