@@ -17,7 +17,7 @@ $$
 For an integer $n>1$, define
 
 $$
-\operatorname{lpf}(n)
+\mathrm{lpf}(n)
 $$
 
 to be the smallest prime dividing $n$.
@@ -25,7 +25,7 @@ to be the smallest prime dividing $n$.
 For example,
 
 $$
-\operatorname{lpf}(45)=3.
+\mathrm{lpf}(45)=3.
 $$
 
 ## 3. Half Square Prime Map
@@ -33,7 +33,7 @@ $$
 Define
 
 $$
-T(p)=\operatorname{lpf}\left(\frac{p^2+1}{2}\right)
+T(p)=\mathrm{lpf}\left(\frac{p^2+1}{2}\right)
 $$
 
 for every $p\in\mathbb{P}_{\mathrm{odd}}$.

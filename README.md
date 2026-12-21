@@ -3,10 +3,10 @@
 A mathematical and computational investigation of prime dynamics under the map
 
 $$
-T(p)=\operatorname{lpf}\left(\frac{p^2+1}{2}\right),
+T(p)=\mathrm{lpf}\left(\frac{p^2+1}{2}\right),
 $$
 
-where $p$ is an odd prime and $\operatorname{lpf}(n)$ denotes the least prime factor of $n$.
+where $p$ is an odd prime and $\mathrm{lpf}(n)$ denotes the least prime factor of $n$.
 
 This project belongs to **MethLab** an independent mathematical research organisation.
 
@@ -23,7 +23,7 @@ $$
 by
 
 $$
-T(p)=\operatorname{lpf}\left(\frac{p^2+1}{2}\right).
+T(p)=\mathrm{lpf}\left(\frac{p^2+1}{2}\right).
 $$
 
 Since every odd prime satisfies $p^2\equiv1\pmod 8$, the expression
