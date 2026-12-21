@@ -1,3 +1,10 @@
+from half_square_prime_map.prime_factor import (
+    get_factorisation_audit,
+    reset_factorisation_audit,
+    least_prime_factor,
+)
+from half_square_prime_map.prime_map import half_square_prime_map
+
 import argparse
 from collections import Counter
 from math import isqrt
@@ -35,6 +42,10 @@ def canonicalise_cycle(cycle: list[int]) -> tuple[int, ...]:
 def search_orbits(limit: int, max_iterations: int = 1000) -> dict:
     if limit < 3:
         raise ValueError("limit must be at least 3")
+
+    reset_factorisation_audit()
+    least_prime_factor.cache_clear()
+    half_square_prime_map.cache_clear()
 
     primes = sieve_odd_primes(limit)
 
@@ -95,3 +106,16 @@ if __name__ == "__main__":
         print(f"First unresolved starting primes: {results['unresolved_examples']}")
 
     print(f"\nRuntime: {elapsed:.3f} seconds")
+
+    audit = get_factorisation_audit()
+
+    print("\nFACTORISATION AUDIT")
+    print("----------------------------------------")
+    print(f"Factorisation inputs: {audit['factorisation_inputs']}")
+    print(f"Largest input: {audit['largest_input']}")
+    print(f"Inputs >= 2^64: {audit['inputs_at_or_above_2_64']}")
+    print(f"Factorisations verified: {audit['factorisations_verified']}")
+    print(
+        "Primality checks >= 2^64: "
+        f"{audit['primality_checks_at_or_above_2_64']}"
+    )

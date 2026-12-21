@@ -76,3 +76,26 @@ def test_iteration_limit():
 
     assert result["cycle"] is None
     assert result["transient"] is None
+
+from half_square_prime_map.prime_factor import (
+    least_prime_factor,
+    least_prime_factor_trial,
+)
+
+
+def test_pollard_factorisation_matches_trial_division():
+    numbers = [
+        25,
+        85,
+        119,
+        1009,
+        1000003 * 1000033,
+    ]
+
+    for n in numbers:
+        assert least_prime_factor(n) == least_prime_factor_trial(n)
+
+
+def test_large_prime_factorisation():
+    n = 1000000007 * 1000000009
+    assert least_prime_factor(n) == 1000000007
