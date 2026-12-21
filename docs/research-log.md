@@ -37,13 +37,13 @@ Foundational stage. No new computational findings are claimed in this entry.
 ### Experiment Setup
 
 - **Upper bound:** 1,000
-- **Starting values:** All odd primes \(p \leq 1000\)
+- **Starting values:** All odd primes $p \leq 1000$
 - **Number of starting primes:** 167
 - **Method:** Python implementation of the half-square prime map.
 
 ### Results
 
-- All 167 tested starting primes reached the cycle \(5 \rightarrow 13 \rightarrow 5\).
+- All 167 tested starting primes reached the cycle $5 \rightarrow 13 \rightarrow 5$.
 - Maximum observed transient length: 5.
 - Minimum observed transient length: 0.
 
@@ -81,7 +81,7 @@ Initial computational experiment completed successfully. Further experiments at 
 ### Experiment Setup
 
 - **Upper bound:** 10,000
-- **Starting values:** All odd primes \(p \leq 10,000\)
+- **Starting values:** All odd primes $p \leq 10,000$
 - **Number of starting primes:** 1,228
 - **Maximum iterations per orbit:** 1,000
 - **Factorisation:** Miller Rabin and Pollard's Rho
@@ -92,7 +92,7 @@ Initial computational experiment completed successfully. Further experiments at 
 - 1,228 starting primes examined.
 - 1,228 orbits resolved within the iteration limit.
 - 0 unresolved orbits.
-- All resolved orbits reached the cycle \(5 \rightarrow 13 \rightarrow 5\).
+- All resolved orbits reached the cycle $5 \rightarrow 13 \rightarrow 5$.
 - Maximum observed transient length: 7.
 
 ### Transient Length Distribution
@@ -116,7 +116,7 @@ Initial computational experiment completed successfully. Further experiments at 
 
 ### Interpretation
 
-The experiment extends the observed convergence to the cycle \(5 \leftrightarrow 13\) from the initial search bound of 1,000 to 10,000.
+The experiment extends the observed convergence to the cycle $5 \leftrightarrow 13$ from the initial search bound of 1,000 to 10,000.
 
 The maximum observed transient length increased from 5 to 7.
 
@@ -124,7 +124,7 @@ These findings are computational observations and do not establish eventual conv
 
 ### Computational Limitations
 
-The implementation uses deterministic Miller Rabin bases for integers below \(2^{64}\). For larger integers, its primality classification is probabilistic.
+The implementation uses deterministic Miller Rabin bases for integers below $2^{64}$. For larger integers, its primality classification is probabilistic.
 
 Consequently, results involving integers above this threshold have not yet been independently certified.
 

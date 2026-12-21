@@ -2,32 +2,32 @@
 
 A mathematical and computational investigation of prime dynamics under the map
 
-\[
+$$
 T(p)=\operatorname{lpf}\left(\frac{p^2+1}{2}\right),
-\]
+$$
 
-where \(p\) is an odd prime and \(\operatorname{lpf}(n)\) denotes the least prime factor of \(n\).
+where $p$ is an odd prime and $\operatorname{lpf}(n)$ denotes the least prime factor of $n$.
 
 This project belongs to **MethLab** an independent mathematical research organisation.
 
 ## 1. Mathematical Definition
 
-Let \(\mathbb{P}_{\mathrm{odd}}\) denote the set of odd primes.
+Let $\mathbb{P}_{\mathrm{odd}}$ denote the set of odd primes.
 
 Define
 
-\[
+$$
 T:\mathbb{P}_{\mathrm{odd}}\to\mathbb{P}_{\mathrm{odd}}
-\]
+$$
 
 by
 
-\[
+$$
 T(p)=\operatorname{lpf}\left(\frac{p^2+1}{2}\right).
-\]
+$$
 
-Since every odd prime satisfies \(p^2\equiv1\pmod 8\), the expression
-\((p^2+1)/2\) is an odd integer greater than one.
+Since every odd prime satisfies $p^2\equiv1\pmod 8$, the expression
+$(p^2+1)/2$ is an odd integer greater than one.
 
 Therefore, its least prime factor is well defined.
 

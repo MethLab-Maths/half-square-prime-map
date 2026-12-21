@@ -12,7 +12,7 @@ There are currently no formally accepted conjectures.
 
 ### OP-001: Eventual Periodicity
 
-Does every odd prime eventually enter a cycle under repeated application of \(T\)?
+Does every odd prime eventually enter a cycle under repeated application of $T$?
 
 ### OP-002: Cycle Lengths
 
