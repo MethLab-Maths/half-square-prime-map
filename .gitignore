@@ -31,3 +31,4 @@ data/tmp/
 .vscode/
 *.swp
 *.swo
+src/python/*.egg-info/
