@@ -7,9 +7,7 @@ An odd prime is a prime number greater than 2.
 Let
 
 $$
-\mathbb{P}_{\mathrm{odd}}
-=
-\{3,5,7,11,13,\ldots\}.
+\mathbb{P}_{\mathrm{odd}} = \{3,5,7,11,13,\ldots\}.
 $$
 
 ## 2. Least Prime Factor
